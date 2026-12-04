@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rio Carnival 2027 Stays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: upbeat, practical trip brief for friends abroad
+   IDEA: a Carnival programme folded over Copacabana's wave-pattern promenade
+   PICTURE: the black-and-white Copacabana wave pavement as a full-bleed band, with the key facts set on it
+   COLOUR and TYPE: white + ink, hot carnival pink accent, sun yellow support; Archivo Black titles, Work Sans text
+   LAYOUT: hero band, top picks row, filterable full list, neighbourhood safety guide, tips */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1015);--ink:light-dark(#121218,#f2f2f5);--mute:light-dark(#5b5d68,#a6a8b4);--line:light-dark(#e6e6ec,#2a2c36);--card:light-dark(#f7f7fa,#181a22);--pink:#e4007c;--sun:#ffc531;--wave:light-dark(#121218,#f2f2f5);--wbg:light-dark(#ffffff,#0f1015)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,56px)}h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}h3{font-size:19px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:6px 0 0}
+.hero{position:relative;background:var(--wbg);border-bottom:6px solid var(--pink)}
+.hero svg.waves{position:absolute;inset:0;width:100%;height:100%}
+.hero .card{position:relative;background:var(--bg);border:3px solid var(--ink);border-radius:18px;padding:clamp(20px,3vw,36px);max-width:720px;box-shadow:10px 10px 0 var(--pink)}
+.hero .kick{display:inline-block;background:var(--sun);color:#121218;font-weight:600;padding:4px 12px;border-radius:99px;font-size:14px;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:22px}
+.facts div{border-top:2px solid var(--line);padding-top:8px}
+.facts b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:24px;white-space:nowrap}
+.facts span{font-size:13px;color:var(--mute)}
+.note{margin-top:18px;font-size:14px;background:var(--card);border-left:4px solid var(--sun);padding:10px 14px;border-radius:0 8px 8px 0}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:20px}
+.pick{border:2px solid var(--ink);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.pick .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pick .price{font-family:"Archivo Black",sans-serif;font-size:26px;white-space:nowrap}
+.pick .pp{font-size:13px;color:var(--mute);white-space:nowrap}
+.pick ul{margin:0;padding-left:18px;font-size:15px}
+.pick .go{margin-top:auto;font-weight:600;color:var(--pink);text-decoration:none}
+.pick .go:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.v-T{background:#c9f2d6;color:#0b5126}.v-G{background:#d6e6ff;color:#163f86}.v-R{background:#fff0b8;color:#6b4c00}.v-L{background:#ffdcc2;color:#7a3300}.v-F{background:#ffd0d6;color:#8a0b1f}
+.area{font-size:13px;color:var(--mute)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,select,label.chk{font:inherit;font-size:15px;min-height:44px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label.chk{display:inline-flex;align-items:center;gap:8px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.count{color:var(--mute);font-size:14px;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.name a{font-weight:600}
+td.pc{font-size:14px;max-width:34ch}
+.pc .p::before{content:"+ ";color:#13893f;font-weight:700}.pc .c::before{content:"– ";color:var(--pink);font-weight:700}
+.pc div+div{margin-top:4px}
+.small{font-size:13px;color:var(--mute)}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.zone{border-radius:14px;padding:18px;background:var(--card);border-top:8px solid}
+.zone.s{border-color:#13a34a}.zone.c{border-color:var(--sun)}.zone.a{border-color:var(--pink)}
+.zone ul{margin:8px 0 0;padding-left:18px}.zone li+li{margin-top:6px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:18px}
+.tips div{border-top:3px solid var(--ink);padding-top:10px}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.num{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.count{margin-left:0;width:100%}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+  <svg class="waves" aria-hidden="true" preserveAspectRatio="none">
+    <defs><pattern id="wv" width="120" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 30 C 20 0, 40 0, 60 30 S 100 60, 120 30 V60 H0Z" style="fill:var(--wave)"/>
+    </pattern></defs>
+    <rect width="100%" height="100%" fill="url(#wv)"/>
+  </svg>
+  <div class="wrap">
+    <div class="card">
+      <span class="kick">Shortlist · Rio de Janeiro</span>
+      <h1>Where to stay for Rio Carnival 2027</h1>
+      <p class="lede">Every Airbnb we found in Rio's safer neighborhoods for our dates and budget, with a verdict and the pros and cons of each.</p>
+      <div class="facts">
+        <div><b>Feb 3–7</b><span>2027 · 4 nights</span></div>
+        <div><b>3 guests</b><span>entire place only</span></div>
+        <div><b>≤ R$ 4,000</b><span>total, fees included</span></div>
+        <div><b id="nList">65</b><span>listings found</span></div>
+      </div>
+      <p class="note">Official Carnival days are <b>Sat Feb 6 – Tue Feb 9</b> (Ash Wednesday is Feb 10). Our dates cover the pre-Carnival parties and the first Saturday. Prices as shown on Airbnb on Dec 4, 2026; they will change.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band"><div class="wrap">
+  <h2>Our top picks</h2>
+  <p class="lede">Safe area, good rating and room for three. Copacabana puts you next to the street parties (blocos); Barra is calmer but 40–60 min away by car.</p>
+  <div class="picks" id="picks"></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>All listings</h2>
+  <p class="lede">Nothing fit the budget in Leme, Flamengo, Botafogo, Ipanema or Leblon for these dates, so the list covers Copacabana and Barra da Tijuca. Click a name to open it on Airbnb.</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Area" id="fArea"></div>
+    <div class="seg" role="group" aria-label="Verdict" id="fVerdict"></div>
+    <label class="chk"><input type="checkbox" id="fCanc"> Free cancellation</label>
+    <select id="fSort" aria-label="Sort by">
+      <option value="verdict">Sort: best verdict</option>
+      <option value="price">Sort: lowest price</option>
+      <option value="rating">Sort: highest rating</option>
+      <option value="reviews">Sort: most reviews</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="scroll">
+  <table class="stack" id="tbl">
+    <thead><tr><th>Listing</th><th>Verdict</th><th class="num">Total</th><th class="num">Per person</th><th>Beds</th><th class="num">Rating</th><th>Pros &amp; cons</th><th>Free cancel</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Neighborhood safety guide</h2>
+  <p class="lede">A general guide for visitors, not an official ranking. Petty theft spikes everywhere during Carnival.</p>
+  <div class="zones">
+    <div class="zone s"><h3>Safer</h3><ul>
+      <li><b>Copacabana (Postos 3–6) &amp; Leme</b>: beach, metro and lots of blocos. Best value for Carnival; pick streets near the beach, away from the hillsides.</li>
+      <li><b>Flamengo &amp; Botafogo</b>: residential, on the metro line.</li>
+      <li><b>Ipanema, Leblon, Lagoa</b>: calmest, but rarely in budget at Carnival.</li>
+      <li><b>Barra da Tijuca</b>: safe and modern, far from the main parties, heavy traffic.</li>
+    </ul></div>
+    <div class="zone c"><h3>Caution</h3><ul>
+      <li><b>Centro, Lapa, Santa Teresa</b>: busy by day and at blocos, empty and theft-prone at night. Don't walk empty streets after dark.</li>
+      <li><b>Santo Cristo, Gamboa, Saúde</b> (port area): new buildings, but deserted at night and next to Morro da Providência.</li>
+    </ul></div>
+    <div class="zone a"><h3>Avoid</h3><ul>
+      <li>Listings inside favelas (Vidigal, Rocinha…), even well-rated ones.</li>
+      <li>Rio Comprido, Catumbi, Estácio (near the Sambadrome but risky).</li>
+      <li>Around Avenida Brasil and the North Zone complexes (Maré, Alemão, Penha).</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Before you book</h2>
+  <div class="tips">
+    <div><h3>Check the beds</h3><p>"1 bed" usually means the third person sleeps on a sofa bed. Ask the host.</p></div>
+    <div><h3>Pay only on Airbnb</h3><p>Never pay by Pix, WhatsApp or bank transfer. Very cheap listings with no reviews are a red flag.</p></div>
+    <div><h3>Stay near the metro</h3><p>Aim for a 10-minute walk to a station. The metro usually runs 24h during Carnival; check closer to the date.</p></div>
+    <div><h3>At the blocos</h3><p>Bring a cheap spare phone and little cash, and keep valuables in a pouch under your clothes.</p></div>
+  </div>
+  <footer><p>Search: Airbnb, Feb 3–7 2027, 3 adults, entire place, max R$ 4,000 total. Listing names translated to English.</p></footer>
+</div></section>
+
+<script>
+{
+const V={T:"Top pick",G:"Good",R:"Risky – few/no reviews",L:"Low rating",F:"Red flag"};
+const ORD="TGRLF";
+// area, name, id, total, beds, rating, reviews, verdict, pros, cons, freeCancel, favorite
+const D=[
+["Copacabana","Front-facing apt, 100m from the beach, 24h doorman","1811602650200873942",3750,"3 beds",null,0,"T","One bed per person; 24h doorman; walk to the beach, metro and blocos","Brand-new listing, no reviews yet",1,0],
+["Copacabana","Come enjoy Rio (2 bedrooms)","1223463374256464626",3596,"2 BR / 3 beds",null,0,"R","Two bedrooms, more privacy; right in the Carnival action","No reviews; vague title and description",1,0],
+["Copacabana","Studio on Rua Bolívar","975510849553881654",3440,"4 beds",null,0,"R","Good street close to the beach","No reviews; a studio may feel cramped for 3",1,0],
+["Copacabana","Cozy Copacabana apt","1541653978416884454",3418,"1 BR / 2 beds",4.33,3,"L","Mid-range price for Copacabana","Low rating from very few reviews; 3rd guest likely on a sofa bed",1,0],
+["Copacabana","Studio in Copacabana","1040549779583473195",3760,"2 beds",3.2,5,"L","Location","Poor rating – would avoid",1,0],
+["Copacabana","Simple studio in Copacabana","6395911",3998,"4 beds",4.4,47,"G","Many reviews; enough beds for 3; great location","Basic studio at the very top of the budget; no free cancellation",0,0],
+["Copacabana","Casa Feliz (3-bedroom house)","1822703669251555465",1680,"3 BR / 3 beds",null,0,"F","Very cheap","Far below market with zero reviews – possible scam. Never pay outside Airbnb",1,0],
+["Barra da Tijuca","2BR with amazing view, ferry to the beach","1660179118795112905",3653,"2 BR / 4 beds",4.93,15,"T","Two bedrooms; excellent rating; Guest favorite","Beach access by ferry; 40–60 min to the main blocos",1,1],
+["Barra da Tijuca","Barra da Tijuca beach apt","11453526",2872,"2 BR / 5 beds",4.71,14,"T","Most space for the lowest price","Few reviews; far from the main blocos",1,0],
+["Barra da Tijuca","Flat with pool, gym and comfort","1241251338417778131",3939,"1 BR / 3 beds",5,32,"T","Perfect rating; pool and gym; one bed each","Top of the budget; far from the blocos",1,1],
+["Barra da Tijuca","Best location in Barra, beachfront","1405323338872148072",3962,"1 BR / 3 beds",4.94,17,"T","Beachfront; one bed each; Guest favorite","No free cancellation; top of the budget",0,1],
+["Barra da Tijuca","Apart-hotel Mediterrâneo Flat, up to 3 guests","31513153",3940,"1 BR / 4 beds",4.89,74,"T","Apart-hotel with front desk; many good reviews; enough beds","Top of the budget",1,1],
+["Barra da Tijuca","Cozy retreat in Barra","1052868549605922931",3076,"2 BR / 2 beds",4.79,28,"G","Two bedrooms at a good price","Only 2 beds – 3rd guest on a sofa bed",1,0],
+["Barra da Tijuca","Barra First Class (unit 1262)","1588371080258136453",3130,"1 BR / 2 beds",4.89,36,"G","Strong rating, good price","One bedroom for 3 people",1,1],
+["Barra da Tijuca","Barra Oasis – flat with pool, gym, beach","1703940175230076123",3040,"1 BR / 2 beds",4.93,15,"G","Pool and gym; close to the beach","One bedroom for 3 people",1,1],
+["Barra da Tijuca","Morada Zen Gigóia 203","1728774393704916193",3537,"1 BR / 3 beds",5,6,"G","Charming, quiet island; one bed each","Ilha da Gigóia is reachable only by small boat – check late-night service",1,1],
+["Barra da Tijuca","Ilha da Gigóia house with pier","1548606997524370673",2801,"1 BR / 2 beds",4.83,29,"G","Cheap and well rated; island vibe","Boat-only access; 3rd guest on a sofa bed",1,1],
+["Barra da Tijuca","Apart-hotel Mediterrâneo Flat, up to 4 guests","15222344",3291,"2 beds",4.75,240,"G","Front desk; 240 reviews; cheapest established unit in the building","Standard 1-bedroom unit – 3rd guest on a sofa bed",1,1],
+["Barra da Tijuca","Apart-hotel Mediterrâneo Flat (unit A)","6597468",3940,"1 BR / 2 beds",4.73,171,"G","Apart-hotel with front desk; many reviews","Standard unit; top of the budget",1,1],
+["Barra da Tijuca","Apart-hotel Mediterrâneo Flat (unit B)","5684986",3964,"1 BR / 2 beds",4.73,168,"G","Apart-hotel with front desk; many reviews","Standard unit; top of the budget",1,1],
+["Barra da Tijuca","Apart-hotel Mediterrâneo Flat (unit C)","11827502",3964,"1 BR / 2 beds",4.7,120,"G","Apart-hotel with front desk; many reviews","Standard unit; top of the budget",1,1],
+["Barra da Tijuca","Apart-hotel Mediterrâneo Flat (unit D)","9258479",3964,"1 BR / 2 beds",4.56,95,"G","Apart-hotel with front desk; many reviews","Lowest-rated Mediterrâneo unit; top of the budget",1,1],
+["Barra da Tijuca","Apart-hotel Mediterrâneo Flat (unit E)","11848915",3964,"1 BR / 1 bed",4.76,89,"G","Apart-hotel with front desk; many reviews","Only 1 bed; top of the budget",1,1],
+["Barra da Tijuca","Apart-hotel Mediterrâneo Flat (unit F)","15222505",3964,"2 beds",4.77,77,"G","Apart-hotel with front desk; many reviews","Standard unit; top of the budget",1,1],
+["Barra da Tijuca","Apart-hotel Mediterrâneo Flat (unit G)","31514235",3964,"1 BR / 4 beds",4.63,56,"G","Apart-hotel with front desk; 4 beds","Top of the budget",1,1],
+["Barra da Tijuca","Spacious suite, Mediterrâneo Flat","1730746818739501287",2805,"1 BR / 2 beds",5,3,"R","Good price in an established apart-hotel","Only 3 reviews",1,0],
+["Barra da Tijuca","Lovely Mediterrâneo Flat","1440236790312863329",2858,"1 BR / 1 bed",null,0,"R","Cheap; established building","New listing; only 1 bed",1,0],
+["Barra da Tijuca","Mediterrâneo Flat (2302.1)","1742772782133870423",3300,"1 BR / 2 beds",null,0,"R","Established building","New listing, no reviews",1,0],
+["Barra da Tijuca","Mediterrâneo Flat (906.1)","1826856654153686942",3600,"1 BR / 2 beds",null,0,"R","Established building","New listing, no reviews",1,0],
+["Barra da Tijuca","Lovely flat with ocean view","552608043127145227",2902,"1 BR / 1 king bed",4.87,82,"G","Ocean view; well rated; good price","3rd guest on a sofa bed; no free cancellation",0,1],
+["Barra da Tijuca","Cozy studio with side ocean view","1345773058356875593",3240,"1 BR / 1 bed",4.9,52,"G","Excellent rating; partial ocean view","Only 1 bed – sofa bed for the others",1,1],
+["Barra da Tijuca","Studio with forest view","991998988515101004",3895,"1 BR / 1 queen bed",4.94,106,"G","Top-rated with many reviews","Only 1 bed; no free cancellation",0,0],
+["Barra da Tijuca","Apt in Barra – great location","11323281",3925,"1 BR / 1 double bed",4.7,76,"G","Many reviews; good location","Only 1 bed; top of the budget",1,0],
+["Barra da Tijuca","Barra / Ilha da Gigóia apt","1221116636779648673",2984,"1 BR / 1 bed",4.85,13,"G","Well rated; cheap; island vibe","Boat-only access; only 1 bed",1,0],
+["Barra da Tijuca","Barra First Class (unit 0562)","1608108125343276529",3080,"1 BR / 1 bed",4.5,26,"G","Decent reviews, mid price","Only 1 bed",1,0],
+["Barra da Tijuca","Suite near Posto 5","1650164829684800928",2345,"1 BR / 1 double bed",4.5,8,"G","Cheapest well-rated option; near the beach","Few reviews; only 1 bed",1,0],
+["Barra da Tijuca","Flat with amazing view","1080207226381122826",3140,"1 BR / 2 beds",4.74,76,"G","Many reviews; good price; view","One bedroom for 3 people",1,0],
+["Barra da Tijuca","Morada Zen Gigóia 202","1430103175794660487",3300,"1 BR / 2 beds",4.8,46,"G","Well rated with many reviews; quiet island","Boat-only access",1,0],
+["Barra da Tijuca","Lovely apt in a resort condo","1617686056167916281",3800,"2 BR / 3 beds",5,5,"G","Two bedrooms, one bed each – great for 3; resort amenities","Few reviews",1,0],
+["Barra da Tijuca","Apt in Barra (3 beds)","1221724642371539483",3234,"3 beds",5,3,"R","One bed each; good price","Only 3 reviews",1,0],
+["Barra da Tijuca","Flat near the beach","1552985540402577414",2742,"1 BR / 2 beds",5,3,"R","Cheap; Guest favorite","Only 3 reviews; one bedroom for 3",1,1],
+["Barra da Tijuca","Flat Barra (unit 1041)","1723946849302873321",3380,"1 BR / 2 beds",4.64,28,"G","Decent number of reviews","Average rating; one bedroom for 3",1,0],
+["Barra da Tijuca","Flat in Barra (19)","48123778",3466,"1 BR / 2 beds",4.67,6,"G","Guest favorite","Few reviews; one bedroom for 3",1,1],
+["Barra da Tijuca","The best of Gigóia, with A/C","1676445617433878417",3562,"1 BR / 2 beds",4.31,16,"L","Air conditioning; island vibe","Low rating; boat-only access",1,0],
+["Barra da Tijuca","Barra First Class (unit 0561)","1503662566714710114",3070,"1 BR / 1 bed",4.38,24,"L","Mid price","Low rating; only 1 bed",1,0],
+["Barra da Tijuca","Apt at Praia do Pepê","52586547",3464,"1 BR / 4 beds",4.22,9,"L","Lively beach spot; 4 beds","Low rating",1,0],
+["Barra da Tijuca","Barra da Tijuca (1308.1)","1533441809138091893",3512,"1 BR / 1 bed",4,4,"L","","Low rating; only 1 bed",1,0],
+["Barra da Tijuca","Apt 5 min from Barra beach","40007853",3238,"2 BR / 2 beds",3.83,6,"L","Two bedrooms","Poor rating – would avoid",1,0],
+["Barra da Tijuca","Condo with pool (4th floor + living room)","1482271176032607747",2640,"1 BR / 2 beds",3.67,3,"L","Cheap; pool","Poor rating – would avoid",1,0],
+["Barra da Tijuca","Ocean-view apt, 2 bedrooms","1056041001936327477",1840,"2 BR / 2 beds",null,0,"F","Very cheap; 2 bedrooms","Far below market with zero reviews – possible scam. Never pay outside Airbnb",1,0],
+["Barra da Tijuca","Penthouse with green view, Ilha da Gigóia","1581375291855060830",2100,"1 bed",null,0,"R","Cheap; penthouse","New listing; only 1 bed; boat-only access",1,0],
+["Barra da Tijuca","Small apt on Ilha da Gigóia","1805800459097830888",2420,"1 BR / 2 beds",null,0,"R","Cheap","New listing; small; boat-only access",1,0],
+["Barra da Tijuca","Island retreat, Ilha da Gigóia","1579916405689106700",2950,"1 BR / 3 beds",null,0,"R","One bed each; cheap","New listing; boat-only access",1,0],
+["Barra da Tijuca","Apt in Barra da Tijuca","1658105419127312406",2992,"2 beds",null,0,"R","Cheap","New listing, no reviews",1,0],
+["Barra da Tijuca","Flat with gym, pool and beach ferry","1832661866191197952",3020,"1 BR / 2 beds",null,0,"R","Gym and pool","New listing, no reviews",1,0],
+["Barra da Tijuca","Unmissable flat","1746384627701335075",3020,"1 BR / 1 bed",null,0,"R","Mid price","New listing; only 1 bed",1,0],
+["Barra da Tijuca","Flat in Barra da Tijuca","1746393810115657198",3250,"1 BR / 2 beds",null,0,"R","Mid price","New listing, no reviews",1,0],
+["Barra da Tijuca","Peace and leisure","1822535810963627998",3360,"1 BR / 1 bed",null,0,"R","","New listing; only 1 bed",1,0],
+["Barra da Tijuca","2-bedroom house, Ilha Primeira","52738474",3418,"2 BR / 2 queen beds",null,0,"R","Two bedrooms; a whole house","New listing; island access",1,0],
+["Barra da Tijuca","Premium studio – Torre Niemeyer 360","1667823532852520875",3449,"1 BR / 2 beds",null,0,"R","Premium building","New listing; studio for 3",1,0],
+["Barra da Tijuca","Apartment in Barra da Tijuca","1318361366546315375",3600,"1 BR / 2 beds",null,0,"R","","New listing, no reviews",1,0],
+["Barra da Tijuca","Apart-hotel with view","1825558948719852418",3913,"1 BR / 2 beds",null,0,"R","Apart-hotel; view","New listing; top of the budget",1,0],
+["Barra da Tijuca","Gorgeous flat","1174193233131490633",3998,"1 BR / 1 bed",null,0,"R","","New listing; only 1 bed; top of the budget",1,0],
+["Barra da Tijuca","Beachfront apt with beautiful view","1807631917971140877",4000,"1 BR / 1 queen bed",null,0,"R","Beachfront","New listing; only 1 bed; exactly at the budget limit",1,0],
+["Barra da Tijuca","Pretty suite","911618844648738990",4000,"1 BR / 2 beds",null,0,"R","","New listing; exactly at the budget limit",1,0]
+].map(r=>({area:r[0],name:r[1],id:r[2],total:r[3],beds:r[4],rating:r[5],reviews:r[6],v:r[7],pros:r[8],cons:r[9],canc:!!r[10],fav:!!r[11]}));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"R$ "+Math.round(n).toLocaleString("en-US");
+const url=id=>"https://www.airbnb.com.br/rooms/"+encodeURIComponent(id)+"?adults=3&check_in=2027-02-03&check_out=2027-02-07";
+const rate=r=>r.rating==null?"New":r.rating.toFixed(2)+" ("+r.reviews+")";
+document.getElementById("nList").textContent=D.length;
+
+// Top picks
+document.getElementById("picks").innerHTML=D.filter(r=>r.v==="T").map(r=>`
+  <article class="pick">
+    <span class="area">${esc(r.area)}</span>
+    <h3>${esc(r.name)}</h3>
+    <div class="top"><span class="price">${money(r.total)}</span><span class="pp">${money(r.total/3)} per person</span></div>
+    <div class="small">${esc(r.beds)} · ★ ${esc(rate(r))}${r.fav?" · Guest favorite":""}${r.canc?" · Free cancellation":""}</div>
+    <ul><li>${esc(r.pros)}</li><li>${esc(r.cons)}</li></ul>
+    <a class="go" href="${url(r.id)}" target="_blank" rel="noopener">See on Airbnb →</a>
+  </article>`).join("");
+
+// Filters
+const st={area:"All",v:"All",canc:false,sort:"verdict"};
+try{const s=JSON.parse(localStorage.getItem("rio27")||"{}");Object.assign(st,s)}catch(e){}
+const seg=(el,key,opts,label)=>{el.innerHTML=opts.map(o=>`<button type="button" data-k="${key}" data-val="${esc(o)}" aria-pressed="${st[key]===o}">${esc(label(o))}</button>`).join("")};
+const fA=document.getElementById("fArea"),fV=document.getElementById("fVerdict");
+const drawSeg=()=>{seg(fA,"area",["All","Copacabana","Barra da Tijuca"],o=>o==="All"?"All areas":o);seg(fV,"v",["All",...ORD],o=>o==="All"?"All verdicts":V[o])};
+const tb=document.querySelector("#tbl tbody");
+const render=()=>{
+  drawSeg();
+  document.getElementById("fCanc").checked=st.canc;document.getElementById("fSort").value=st.sort;
+  let rows=D.filter(r=>(st.area==="All"||r.area===st.area)&&(st.v==="All"||r.v===st.v)&&(!st.canc||r.canc));
+  const s=st.sort;
+  rows.sort((a,b)=>s==="price"?a.total-b.total:s==="rating"?(b.rating??0)-(a.rating??0)||b.reviews-a.reviews:s==="reviews"?b.reviews-a.reviews:ORD.indexOf(a.v)-ORD.indexOf(b.v)||(b.rating??0)-(a.rating??0));
+  document.getElementById("count").textContent=rows.length+" of "+D.length+" listings";
+  tb.innerHTML=rows.length?rows.map(r=>`<tr>
+    <td class="name"><a href="${url(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="area">${esc(r.area)}${r.fav?" · Guest favorite":""}</div></td>
+    <td><span class="tag v-${r.v}">${esc(V[r.v])}</span></td>
+    <td class="num">${money(r.total)}</td>
+    <td class="num">${money(r.total/3)}</td>
+    <td>${esc(r.beds)}</td>
+    <td class="num">${r.rating==null?"New":"★ "+r.rating.toFixed(2)+'<div class="small">'+r.reviews+" reviews</div>"}</td>
+    <td class="pc">${r.pros?`<div class="p">${esc(r.pros)}</div>`:""}<div class="c">${esc(r.cons)}</div></td>
+    <td>${r.canc?"Yes":"No"}</td></tr>`).join(""):`<tr><td colspan="8" class="empty">No listings match these filters.</td></tr>`;
+  try{localStorage.setItem("rio27",JSON.stringify(st))}catch(e){}
+};
+document.querySelector(".controls").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;st[b.dataset.k]=b.dataset.val;render()});
+document.getElementById("fCanc").addEventListener("change",e=>{st.canc=e.target.checked;render()});
+document.getElementById("fSort").addEventListener("change",e=>{st.sort=e.target.value;render()});
+render();
+}
+</script>
+</body>
+</html>
